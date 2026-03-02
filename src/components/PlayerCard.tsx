@@ -1,5 +1,6 @@
 import { useRef } from 'react'
 import { toPng } from 'html-to-image'
+import { Download } from 'lucide-react'
 
 interface PlayerCardProps {
   playerId: string
@@ -26,39 +27,39 @@ export default function PlayerCard({ name, position, team, stats }: PlayerCardPr
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       <div
         ref={cardRef}
-        className="w-64 aspect-[2/3] bg-gradient-to-b from-[#0c2340] to-[#1a3a5c] rounded-2xl border-4 border-[#d4af37] p-4 shadow-xl"
+        className="w-64 aspect-[2/3] bg-gradient-to-b from-[#0c2340] to-[#1a3a5c] rounded-xl border-2 border-slate-200 p-4 shadow-xl"
       >
         <div className="h-full flex flex-col">
-          <div className="text-center border-b-2 border-[#d4af37] pb-2">
-            <span className="text-4xl">⚾</span>
-            <h2 className="text-xl font-bold text-[#d4af37] mt-1">{name}</h2>
+          <div className="text-center border-b border-amber-600/50 pb-3">
+            <h2 className="text-xl font-bold text-amber-500 mt-1">{name}</h2>
             <p className="text-white/90 text-sm">{position}</p>
             <p className="text-white/70 text-xs">{team}</p>
           </div>
-          <div className="flex-1 flex flex-col justify-center gap-2">
+          <div className="flex-1 flex flex-col justify-center gap-3">
             <div className="flex justify-between text-white">
-              <span>AVG</span>
-              <span className="font-bold text-[#d4af37]">.{(stats.avg * 1000).toString().padStart(3, '0')}</span>
+              <span className="text-sm">AVG</span>
+              <span className="font-semibold text-amber-500">.{(stats.avg * 1000).toString().padStart(3, '0')}</span>
             </div>
             <div className="flex justify-between text-white">
-              <span>HR</span>
-              <span className="font-bold text-[#d4af37]">{stats.hr}</span>
+              <span className="text-sm">HR</span>
+              <span className="font-semibold text-amber-500">{stats.hr}</span>
             </div>
             <div className="flex justify-between text-white">
-              <span>RBI</span>
-              <span className="font-bold text-[#d4af37]">{stats.rbi}</span>
+              <span className="text-sm">RBI</span>
+              <span className="font-semibold text-amber-500">{stats.rbi}</span>
             </div>
           </div>
-          <p className="text-[#d4af37] text-xs text-center font-medium">Firma PRO</p>
+          <p className="text-amber-500/80 text-xs text-center font-medium">Firma PRO</p>
         </div>
       </div>
       <button
         onClick={handleDownload}
-        className="w-full min-h-[44px] bg-[#d4af37] text-[#0c2340] font-bold rounded-xl hover:bg-[#e8c547] transition-all"
+        className="w-full min-h-[44px] flex items-center justify-center gap-2 bg-[#0c2340] text-white font-semibold rounded-lg hover:bg-[#1a3a5c] transition-colors"
       >
+        <Download size={18} />
         Descargar Barajita
       </button>
     </div>

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useOfflineQueue } from '../hooks/useOfflineQueue'
+import { RefreshCw } from 'lucide-react'
 
 const ZONAS_DIAMANTE = [
   { id: 'lf', label: 'LF', x: 25, y: 35 },
@@ -14,10 +15,10 @@ const ZONAS_DIAMANTE = [
 ]
 
 const ACCIONES = [
-  { id: 'HIT', label: 'HIT', color: 'bg-green-500 hover:bg-green-600', apiEvent: 'hit' },
-  { id: 'OUT', label: 'OUT', color: 'bg-red-500 hover:bg-red-600', apiEvent: 'out' },
-  { id: 'WALK', label: 'BB', color: 'bg-blue-500 hover:bg-blue-600', apiEvent: 'walk' },
-  { id: 'ERROR', label: 'E', color: 'bg-amber-500 hover:bg-amber-600', apiEvent: 'error' },
+  { id: 'HIT', label: 'HIT', className: 'bg-emerald-600 hover:bg-emerald-700 text-white', apiEvent: 'hit' },
+  { id: 'OUT', label: 'OUT', className: 'bg-red-600 hover:bg-red-700 text-white', apiEvent: 'out' },
+  { id: 'WALK', label: 'BB', className: 'bg-blue-600 hover:bg-blue-700 text-white', apiEvent: 'walk' },
+  { id: 'ERROR', label: 'E', className: 'bg-amber-600 hover:bg-amber-700 text-white', apiEvent: 'error' },
 ]
 
 interface LiveTrackerProps {
@@ -49,64 +50,45 @@ export default function LiveTracker({ onAction }: LiveTrackerProps) {
   }
 
   return (
-    <div className="space-y-4">
-      {/* Diamante de béisbol SVG */}
-      <div className="bg-white/10 rounded-2xl p-4 border-2 border-[#d4af37]">
-        <h3 className="text-[#d4af37] font-bold mb-4 text-center">El Diamante</h3>
+    <div className="space-y-6">
+      <div className="bg-white rounded-xl shadow-lg border border-slate-200 p-6">
+        <h3 className="text-lg font-semibold text-[#0c2340] mb-4 text-center">El Diamante</h3>
         <svg viewBox="0 0 100 100" className="w-full max-w-sm mx-auto">
-          {/* Césped exterior */}
-          <ellipse cx="50" cy="50" rx="48" ry="48" fill="#166534" stroke="#d4af37" strokeWidth="1" />
-          {/* Infield arena */}
-          <path
-            d="M 50 10 L 90 50 L 50 90 L 10 50 Z"
-            fill="#c4a574"
-            stroke="#d4af37"
-            strokeWidth="2"
-          />
-          {/* Líneas de foul */}
+          <ellipse cx="50" cy="50" rx="48" ry="48" fill="#166534" stroke="#0c2340" strokeWidth="1" />
+          <path d="M 50 10 L 90 50 L 50 90 L 10 50 Z" fill="#c4a574" stroke="#0c2340" strokeWidth="2" />
           <line x1="50" y1="50" x2="10" y2="50" stroke="#fff" strokeWidth="1" />
           <line x1="50" y1="50" x2="90" y2="50" stroke="#fff" strokeWidth="1" />
-          {/* Bases */}
           <rect x="48" y="8" width="4" height="4" fill="#fff" stroke="#0c2340" />
           <rect x="88" y="48" width="4" height="4" fill="#fff" stroke="#0c2340" />
           <rect x="8" y="48" width="4" height="4" fill="#fff" stroke="#0c2340" />
           <rect x="48" y="88" width="4" height="4" fill="#fff" stroke="#0c2340" />
-          {/* Zonas clickeables - círculos grandes para touch */}
           {ZONAS_DIAMANTE.map((z) => (
             <g key={z.id} onClick={() => toggleZona(z.id)} className="cursor-pointer">
               <circle
                 cx={z.x}
                 cy={z.y}
                 r="8"
-                fill={zonasActivas.has(z.id) ? 'rgba(34, 197, 94, 0.8)' : 'rgba(212, 175, 55, 0.3)'}
-                stroke="#d4af37"
+                fill={zonasActivas.has(z.id) ? '#059669' : 'rgba(12, 35, 64, 0.2)'}
+                stroke="#0c2340"
                 strokeWidth="1.5"
               />
-              <text
-                x={z.x}
-                y={z.y + 1}
-                textAnchor="middle"
-                fontSize="5"
-                fill="#0c2340"
-                fontWeight="bold"
-              >
+              <text x={z.x} y={z.y + 1} textAnchor="middle" fontSize="5" fill="#0c2340" fontWeight="bold">
                 {z.label}
               </text>
             </g>
           ))}
         </svg>
-        <p className="text-white/70 text-xs text-center mt-2">
-          Toca las zonas para marcar destino del hit
+        <p className="text-slate-500 text-sm text-center mt-3">
+          Selecciona las zonas para marcar el destino del hit
         </p>
       </div>
 
-      {/* Botones de acción - mínimo 44x44px */}
       <div className="grid grid-cols-2 gap-3">
-        {ACCIONES.map(({ id, label, color, apiEvent }) => (
+        {ACCIONES.map(({ id, label, className, apiEvent }) => (
           <button
             key={id}
             onClick={() => enviarAccion(label, apiEvent)}
-            className={`min-h-[44px] min-w-[44px] ${color} text-white font-bold rounded-xl transition-all animate-swing`}
+            className={`min-h-[44px] min-w-[44px] font-semibold rounded-lg transition-colors ${className}`}
           >
             {label}
           </button>
@@ -115,8 +97,9 @@ export default function LiveTracker({ onAction }: LiveTrackerProps) {
 
       <button
         onClick={syncQueue}
-        className="w-full min-h-[44px] bg-[#d4af37] text-[#0c2340] font-bold rounded-xl"
+        className="w-full min-h-[44px] flex items-center justify-center gap-2 bg-[#0c2340] text-white font-semibold rounded-lg hover:bg-[#1a3a5c] transition-colors"
       >
+        <RefreshCw size={18} />
         Sincronizar eventos
       </button>
     </div>
